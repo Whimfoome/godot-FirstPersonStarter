@@ -5,7 +5,7 @@
 [ext_resource type="PackedScene" uid="uid://ctkc7yqdqdtao" path="res://Levels/Main/Geometry/Floor.tscn" id="1_yb0tt"]
 [ext_resource type="PackedScene" uid="uid://cdn7d5mxwdyks" path="res://Levels/Main/Geometry/Wall.tscn" id="3_jw8hm"]
 [ext_resource type="Material" uid="uid://sofvlrq3jmka" path="res://Levels/Main/Materials/M_Dark.tres" id="4_m7xar"]
-[ext_resource type="PackedScene" uid="uid://di0pmwtf5ii5t" path="res://Moving_platform/moving_platform.tscn" id="6_ho254"]
+[ext_resource type="PackedScene" uid="uid://di0pmwtf5ii5t" path="res://Levels/Main/Geometry/Moving_platform/moving_platform.tscn" id="6_ho254"]
 
 [sub_resource type="BoxMesh" id="BoxMesh_egctf"]
 size = Vector3(8, 4, 4)
@@ -158,7 +158,19 @@ transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 12.5, 5.75, 0)
 [node name="Marker3D" type="Marker3D" parent="ArenaGeometry/MovingPlatform"]
 
 [node name="Marker3D2" type="Marker3D" parent="ArenaGeometry/MovingPlatform"]
-transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -25, 0, 0)
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, -5, 0)
+
+[node name="MovingPlatform2" parent="ArenaGeometry" instance=ExtResource("6_ho254")]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -8.5, 3.75, 8)
+
+[node name="Marker3D" type="Marker3D" parent="ArenaGeometry/MovingPlatform2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, -1, 1)
+
+[node name="Marker3D2" type="Marker3D" parent="ArenaGeometry/MovingPlatform2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -1, 2, -21)
+
+[node name="Marker3D3" type="Marker3D" parent="ArenaGeometry/MovingPlatform2"]
+transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, -5, 2, -10)
 
 [node name="Bridge" type="MeshInstance3D" parent="ArenaGeometry"]
 transform = Transform3D(1, 0, 0, 0, 1, 0, 0, 0, 1, 0, 3.5, 13.5)

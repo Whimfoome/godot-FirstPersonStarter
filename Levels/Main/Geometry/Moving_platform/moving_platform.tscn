@@ -1,0 +1,24 @@
+[gd_scene load_steps=5 format=3 uid="uid://di0pmwtf5ii5t"]
+
+[ext_resource type="Material" uid="uid://sofvlrq3jmka" path="res://Levels/Main/Materials/M_Dark.tres" id="1_lf0yt"]
+[ext_resource type="Script" path="res://Levels/Main/Geometry/Moving_platform/moving_platform.gd" id="2_n374s"]
+
+[sub_resource type="BoxMesh" id="BoxMesh_3rr7g"]
+size = Vector3(4, 0.5, 4)
+
+[sub_resource type="BoxShape3D" id="BoxShape3D_kfmwq"]
+size = Vector3(4, 0.5, 4)
+
+[node name="MovingPlatform" type="Node3D"]
+script = ExtResource("2_n374s")
+
+[node name="AnimatableBody3D" type="AnimatableBody3D" parent="."]
+sync_to_physics = false
+
+[node name="MeshInstance3D" type="MeshInstance3D" parent="AnimatableBody3D"]
+transform = Transform3D(-4.37114e-08, 0, 1, 0, 1, 0, -1, 0, -4.37114e-08, 0, 0, 0)
+mesh = SubResource("BoxMesh_3rr7g")
+surface_material_override/0 = ExtResource("1_lf0yt")
+
+[node name="CollisionShape3D" type="CollisionShape3D" parent="AnimatableBody3D"]
+shape = SubResource("BoxShape3D_kfmwq")
